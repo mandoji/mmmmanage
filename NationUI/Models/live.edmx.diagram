@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="48265d761ea445819ecba2f12b681342" Name="Diagram1">
+        <EntityTypeShape EntityType="LiveNationModel.AuditTrail" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.Employee" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.EnrolledEvent" Width="1.5" PointX="3.75" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.EventPriceLevel" Width="1.5" PointX="6" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.EventStatu" Width="1.5" PointX="1.5" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.FreeTicketRequest" Width="1.5" PointX="6" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.InternationalEvent" Width="1.5" PointX="1.5" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.Language" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.Log" Width="1.5" PointX="3.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.PaymentMethod" Width="1.5" PointX="3.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.PriceLevelDefault" Width="1.5" PointX="5.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.PriceLevel" Width="1.5" PointX="3.75" PointY="25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.RequestStatu" Width="1.5" PointX="3.75" PointY="27.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.RomeEvent" Width="1.5" PointX="1.5" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="LiveNationModel.WinterBreak" Width="1.5" PointX="7.75" PointY="7.75" IsExpanded="true" />
+        <AssociationConnector Association="LiveNationModel.FK_AuditTrail_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_FreeTicketRequestEmployee" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_EnrolledEventEventPriceLevel" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_EnrolledEventInternationalEvents" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_EnrolledEventRomeEvents" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_EnrolledEventStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_FreeTicketRequestEnrolledEvent" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_EventPriceLevelPriceLevel" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_FreeTicketRequestPaymentMethod" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_FreeTicketRequestPriceLevel" ManuallyRouted="false" />
+        <AssociationConnector Association="LiveNationModel.FK_FreeTicketRequestRequestStatus" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

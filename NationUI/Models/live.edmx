@@ -1,0 +1,1035 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="LiveNationModel.Store" Provider="Npgsql" ProviderManifestToken="17.6" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AuditTrail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DateTime" Type="timestamp" Nullable="false" />
+          <Property Name="EmployeeId" Type="int4" Nullable="false" />
+          <Property Name="IPAddress" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Action" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Details" Type="varchar" MaxLength="1024" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="IsActive" Type="bool" Nullable="false" />
+          <Property Name="LanguageId" Type="int4" />
+          <Property Name="LastModifiedUserId" Type="int4" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" />
+          <Property Name="Phone" Type="varchar" MaxLength="50" />
+          <Property Name="Title" Type="varchar" MaxLength="100" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="State" Type="varchar" MaxLength="5" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="10" />
+          <Property Name="Latitude" Type="float8" />
+          <Property Name="Longitude" Type="float8" />
+          <Property Name="WorkdayEmployeeId" Type="varchar" MaxLength="50" />
+          <Property Name="HomeCompanyCode" Type="varchar" MaxLength="10" />
+          <Property Name="PreventPhoneUpdate" Type="bool" />
+        </EntityType>
+        <EntityType Name="EnrolledEvents">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventStatusId" Type="int4" Nullable="false" />
+          <Property Name="InternationalEventsId" Type="int4" />
+          <Property Name="RomeEventId" Type="int4" />
+          <Property Name="OfferId" Type="int4" />
+          <Property Name="TapEventId" Type="varchar" MaxLength="50" />
+          <Property Name="TotalAvailableTickets" Type="int4" Nullable="false" />
+          <Property Name="Unenrolled" Type="bool" Nullable="false" />
+          <Property Name="TicketLimit" Type="int2" Nullable="false" />
+          <Property Name="TertiaryTicketType" Type="int4" />
+        </EntityType>
+        <EntityType Name="EventPriceLevels">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Reserved" Type="int2" Nullable="false" />
+          <Property Name="Maximum" Type="int2" Nullable="false" />
+          <Property Name="EnrolledEventId" Type="int4" Nullable="false" />
+          <Property Name="Price" Type="numeric" Precision="8" Scale="2" />
+          <Property Name="PriceLevelId" Type="int4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EventStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FreeTicketRequests">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EnrolledEventId" Type="int4" Nullable="false" />
+          <Property Name="DateRequested" Type="timestamp" Nullable="false" />
+          <Property Name="NumberOfTickets" Type="int2" Nullable="false" />
+          <Property Name="PriceLevelId" Type="int4" Nullable="false" />
+          <Property Name="PaymentMethodId" Type="int4" />
+          <Property Name="RequestStatusId" Type="int4" Nullable="false" />
+          <Property Name="EmployeeId" Type="int4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="InternationalEvents">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Venue" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="ImageURL" Type="varchar" MaxLength="255" />
+          <Property Name="StartDateTimeUTC" Type="timestamp" Nullable="false" />
+          <Property Name="EndDateTimeUTC" Type="timestamp" Nullable="false" />
+          <Property Name="SalesStartDateTimeUTC" Type="timestamp" Nullable="false" />
+          <Property Name="SalesEndDateTimeUTC" Type="timestamp" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Languages">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Iso" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Culturecode" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Logs">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Message" Type="text" />
+          <Property Name="MessageTemplate" Type="varchar" MaxLength="255" />
+          <Property Name="Level" Type="varchar" MaxLength="128" />
+          <Property Name="TimeStamp" Type="timestamptz" Precision="7" Nullable="false" />
+          <Property Name="Exception" Type="text" />
+          <Property Name="Properties" Type="xml" />
+          <Property Name="LogEvent" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="PaymentMethods">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PriceLevelDefaults">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TotalTickets" Type="int4" Nullable="false" />
+          <Property Name="P1Tickets" Type="int2" Nullable="false" />
+          <Property Name="P2Tickets" Type="int2" Nullable="false" />
+          <Property Name="P3Tickets" Type="int2" Nullable="false" />
+          <Property Name="DefaultTicketLimit" Type="int2" Nullable="false" />
+          <Property Name="DefaultTertiaryType" Type="int2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PriceLevels">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RequestStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RomeEvents">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EventDateTimeId" Type="varchar" MaxLength="18" Nullable="false" />
+          <Property Name="DealId" Type="varchar" MaxLength="18" Nullable="false" />
+          <Property Name="EventDateTime" Type="timestamp" />
+          <Property Name="EventName" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="EventImageUrl" Type="varchar" MaxLength="4000" />
+          <Property Name="VenueName" Type="varchar" MaxLength="255" />
+          <Property Name="VenueType" Type="varchar" MaxLength="255" />
+          <Property Name="VenueOwnership" Type="varchar" MaxLength="255" />
+          <Property Name="Market" Type="varchar" MaxLength="255" />
+          <Property Name="AnnounceDateTime" Type="timestamp" />
+          <Property Name="TicketsOnSaleDateTime" Type="timestamp" />
+          <Property Name="TapEventId" Type="varchar" MaxLength="50" />
+          <Property Name="EventCode" Type="varchar" MaxLength="255" />
+          <Property Name="TMVenueId" Type="varchar" MaxLength="255" />
+          <Property Name="IsActive" Type="bool" Nullable="false" />
+          <Property Name="RomeVenueId" Type="int4" Nullable="false" />
+          <Property Name="VenueAddress1" Type="varchar" MaxLength="255" />
+          <Property Name="VenueAddress2" Type="varchar" MaxLength="255" />
+          <Property Name="City" Type="varchar" MaxLength="100" />
+          <Property Name="StateProvince" Type="varchar" MaxLength="100" />
+          <Property Name="ZipPostal" Type="varchar" MaxLength="10" />
+          <Property Name="Country" Type="varchar" MaxLength="100" />
+          <Property Name="Latitude" Type="float8" />
+          <Property Name="Longitude" Type="float8" />
+          <Property Name="UpdatedDateTime" Type="timestamp" Nullable="false" />
+          <Property Name="OracleCompanyId" Type="int4" />
+          <Property Name="OracleICJEProjectId" Type="varchar" MaxLength="255" />
+          <Property Name="CumulusProjectId" Type="varchar" MaxLength="255" />
+          <Property Name="CumulusProjectName" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="WinterBreaks">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Year" Type="int2" Nullable="false" />
+          <Property Name="Date" Type="timestamp" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AuditTrail_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="AuditTrail" Type="Self.AuditTrail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AuditTrail">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventEventPriceLevel">
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvents" Multiplicity="1" />
+          <End Role="EventPriceLevels" Type="Self.EventPriceLevels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnrolledEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventPriceLevels">
+              <PropertyRef Name="EnrolledEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventInternationalEvents">
+          <End Role="InternationalEvents" Type="Self.InternationalEvents" Multiplicity="0..1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InternationalEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="InternationalEventsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventRomeEvents">
+          <End Role="RomeEvents" Type="Self.RomeEvents" Multiplicity="0..1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RomeEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="RomeEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventStatus">
+          <End Role="EventStatus" Type="Self.EventStatus" Multiplicity="1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="EventStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventPriceLevelPriceLevel">
+          <End Role="PriceLevels" Type="Self.PriceLevels" Multiplicity="1" />
+          <End Role="EventPriceLevels" Type="Self.EventPriceLevels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PriceLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventPriceLevels">
+              <PropertyRef Name="PriceLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestEmployee">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestEnrolledEvent">
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvents" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnrolledEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="EnrolledEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestPaymentMethod">
+          <End Role="PaymentMethods" Type="Self.PaymentMethods" Multiplicity="0..1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentMethods">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="PaymentMethodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestPriceLevel">
+          <End Role="PriceLevels" Type="Self.PriceLevels" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PriceLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="PriceLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestRequestStatus">
+          <End Role="RequestStatus" Type="Self.RequestStatus" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="RequestStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LiveNationModelStoreContainer">
+          <EntitySet Name="AuditTrail" EntityType="Self.AuditTrail" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="public" store:Type="Tables" />
+          <EntitySet Name="EnrolledEvents" EntityType="Self.EnrolledEvents" Schema="public" store:Type="Tables" />
+          <EntitySet Name="EventPriceLevels" EntityType="Self.EventPriceLevels" Schema="public" store:Type="Tables" />
+          <EntitySet Name="EventStatus" EntityType="Self.EventStatus" Schema="public" store:Type="Tables" />
+          <EntitySet Name="FreeTicketRequests" EntityType="Self.FreeTicketRequests" Schema="public" store:Type="Tables" />
+          <EntitySet Name="InternationalEvents" EntityType="Self.InternationalEvents" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Languages" EntityType="Self.Languages" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Logs" EntityType="Self.Logs" Schema="public" store:Type="Tables" />
+          <EntitySet Name="PaymentMethods" EntityType="Self.PaymentMethods" Schema="public" store:Type="Tables" />
+          <EntitySet Name="PriceLevelDefaults" EntityType="Self.PriceLevelDefaults" Schema="public" store:Type="Tables" />
+          <EntitySet Name="PriceLevels" EntityType="Self.PriceLevels" Schema="public" store:Type="Tables" />
+          <EntitySet Name="RequestStatus" EntityType="Self.RequestStatus" Schema="public" store:Type="Tables" />
+          <EntitySet Name="RomeEvents" EntityType="Self.RomeEvents" Schema="public" store:Type="Tables" />
+          <EntitySet Name="WinterBreaks" EntityType="Self.WinterBreaks" Schema="public" store:Type="Tables" />
+          <AssociationSet Name="FK_AuditTrail_Employees" Association="Self.FK_AuditTrail_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="AuditTrail" EntitySet="AuditTrail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventEventPriceLevel" Association="Self.FK_EnrolledEventEventPriceLevel">
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+            <End Role="EventPriceLevels" EntitySet="EventPriceLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventInternationalEvents" Association="Self.FK_EnrolledEventInternationalEvents">
+            <End Role="InternationalEvents" EntitySet="InternationalEvents" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventRomeEvents" Association="Self.FK_EnrolledEventRomeEvents">
+            <End Role="RomeEvents" EntitySet="RomeEvents" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventStatus" Association="Self.FK_EnrolledEventStatus">
+            <End Role="EventStatus" EntitySet="EventStatus" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventPriceLevelPriceLevel" Association="Self.FK_EventPriceLevelPriceLevel">
+            <End Role="PriceLevels" EntitySet="PriceLevels" />
+            <End Role="EventPriceLevels" EntitySet="EventPriceLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestEmployee" Association="Self.FK_FreeTicketRequestEmployee">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestEnrolledEvent" Association="Self.FK_FreeTicketRequestEnrolledEvent">
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestPaymentMethod" Association="Self.FK_FreeTicketRequestPaymentMethod">
+            <End Role="PaymentMethods" EntitySet="PaymentMethods" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestPriceLevel" Association="Self.FK_FreeTicketRequestPriceLevel">
+            <End Role="PriceLevels" EntitySet="PriceLevels" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestRequestStatus" Association="Self.FK_FreeTicketRequestRequestStatus">
+            <End Role="RequestStatus" EntitySet="RequestStatus" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LiveNationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AuditTrail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DateTime" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Details" Type="String" MaxLength="1024" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK_AuditTrail_Employees" FromRole="AuditTrail" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="LanguageId" Type="Int32" />
+          <Property Name="LastModifiedUserId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="ZipCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="Double" />
+          <Property Name="Longitude" Type="Double" />
+          <Property Name="WorkdayEmployeeId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HomeCompanyCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PreventPhoneUpdate" Type="Boolean" />
+          <NavigationProperty Name="AuditTrails" Relationship="Self.FK_AuditTrail_Employees" FromRole="Employees" ToRole="AuditTrail" />
+          <NavigationProperty Name="FreeTicketRequests" Relationship="Self.FK_FreeTicketRequestEmployee" FromRole="Employees" ToRole="FreeTicketRequests" />
+        </EntityType>
+        <EntityType Name="EnrolledEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventStatusId" Type="Int32" Nullable="false" />
+          <Property Name="InternationalEventsId" Type="Int32" />
+          <Property Name="RomeEventId" Type="Int32" />
+          <Property Name="OfferId" Type="Int32" />
+          <Property Name="TapEventId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalAvailableTickets" Type="Int32" Nullable="false" />
+          <Property Name="Unenrolled" Type="Boolean" Nullable="false" />
+          <Property Name="TicketLimit" Type="Int16" Nullable="false" />
+          <Property Name="TertiaryTicketType" Type="Int32" />
+          <NavigationProperty Name="EventPriceLevels" Relationship="Self.FK_EnrolledEventEventPriceLevel" FromRole="EnrolledEvents" ToRole="EventPriceLevels" />
+          <NavigationProperty Name="InternationalEvent" Relationship="Self.FK_EnrolledEventInternationalEvents" FromRole="EnrolledEvents" ToRole="InternationalEvents" />
+          <NavigationProperty Name="RomeEvent" Relationship="Self.FK_EnrolledEventRomeEvents" FromRole="EnrolledEvents" ToRole="RomeEvents" />
+          <NavigationProperty Name="EventStatu" Relationship="Self.FK_EnrolledEventStatus" FromRole="EnrolledEvents" ToRole="EventStatus" />
+          <NavigationProperty Name="FreeTicketRequests" Relationship="Self.FK_FreeTicketRequestEnrolledEvent" FromRole="EnrolledEvents" ToRole="FreeTicketRequests" />
+        </EntityType>
+        <EntityType Name="EventPriceLevel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Reserved" Type="Int16" Nullable="false" />
+          <Property Name="Maximum" Type="Int16" Nullable="false" />
+          <Property Name="EnrolledEventId" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="PriceLevelId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EnrolledEvent" Relationship="Self.FK_EnrolledEventEventPriceLevel" FromRole="EventPriceLevels" ToRole="EnrolledEvents" />
+          <NavigationProperty Name="PriceLevel" Relationship="Self.FK_EventPriceLevelPriceLevel" FromRole="EventPriceLevels" ToRole="PriceLevels" />
+        </EntityType>
+        <EntityType Name="EventStatu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="EnrolledEvents" Relationship="Self.FK_EnrolledEventStatus" FromRole="EventStatus" ToRole="EnrolledEvents" />
+        </EntityType>
+        <EntityType Name="FreeTicketRequest">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EnrolledEventId" Type="Int32" Nullable="false" />
+          <Property Name="DateRequested" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="NumberOfTickets" Type="Int16" Nullable="false" />
+          <Property Name="PriceLevelId" Type="Int32" Nullable="false" />
+          <Property Name="PaymentMethodId" Type="Int32" />
+          <Property Name="RequestStatusId" Type="Int32" Nullable="false" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK_FreeTicketRequestEmployee" FromRole="FreeTicketRequests" ToRole="Employees" />
+          <NavigationProperty Name="EnrolledEvent" Relationship="Self.FK_FreeTicketRequestEnrolledEvent" FromRole="FreeTicketRequests" ToRole="EnrolledEvents" />
+          <NavigationProperty Name="PaymentMethod" Relationship="Self.FK_FreeTicketRequestPaymentMethod" FromRole="FreeTicketRequests" ToRole="PaymentMethods" />
+          <NavigationProperty Name="PriceLevel" Relationship="Self.FK_FreeTicketRequestPriceLevel" FromRole="FreeTicketRequests" ToRole="PriceLevels" />
+          <NavigationProperty Name="RequestStatu" Relationship="Self.FK_FreeTicketRequestRequestStatus" FromRole="FreeTicketRequests" ToRole="RequestStatus" />
+        </EntityType>
+        <EntityType Name="InternationalEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Venue" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ImageURL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="StartDateTimeUTC" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="EndDateTimeUTC" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="SalesStartDateTimeUTC" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="SalesEndDateTimeUTC" Type="DateTime" Precision="6" Nullable="false" />
+          <NavigationProperty Name="EnrolledEvents" Relationship="Self.FK_EnrolledEventInternationalEvents" FromRole="InternationalEvents" ToRole="EnrolledEvents" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Iso" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Culturecode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Log">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MessageTemplate" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Level" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="TimeStamp" Type="DateTimeOffset" Precision="7" Nullable="false" />
+          <Property Name="Exception" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Properties" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LogEvent" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PaymentMethod">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FreeTicketRequests" Relationship="Self.FK_FreeTicketRequestPaymentMethod" FromRole="PaymentMethods" ToRole="FreeTicketRequests" />
+        </EntityType>
+        <EntityType Name="PriceLevelDefault">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TotalTickets" Type="Int32" Nullable="false" />
+          <Property Name="P1Tickets" Type="Int16" Nullable="false" />
+          <Property Name="P2Tickets" Type="Int16" Nullable="false" />
+          <Property Name="P3Tickets" Type="Int16" Nullable="false" />
+          <Property Name="DefaultTicketLimit" Type="Int16" Nullable="false" />
+          <Property Name="DefaultTertiaryType" Type="Int16" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PriceLevel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="EventPriceLevels" Relationship="Self.FK_EventPriceLevelPriceLevel" FromRole="PriceLevels" ToRole="EventPriceLevels" />
+          <NavigationProperty Name="FreeTicketRequests" Relationship="Self.FK_FreeTicketRequestPriceLevel" FromRole="PriceLevels" ToRole="FreeTicketRequests" />
+        </EntityType>
+        <EntityType Name="RequestStatu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FreeTicketRequests" Relationship="Self.FK_FreeTicketRequestRequestStatus" FromRole="RequestStatus" ToRole="FreeTicketRequests" />
+        </EntityType>
+        <EntityType Name="RomeEvent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EventDateTimeId" Type="String" MaxLength="18" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DealId" Type="String" MaxLength="18" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EventDateTime" Type="DateTime" Precision="6" />
+          <Property Name="EventName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EventImageUrl" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="VenueName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="VenueType" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="VenueOwnership" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Market" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="AnnounceDateTime" Type="DateTime" Precision="6" />
+          <Property Name="TicketsOnSaleDateTime" Type="DateTime" Precision="6" />
+          <Property Name="TapEventId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EventCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="TMVenueId" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="RomeVenueId" Type="Int32" Nullable="false" />
+          <Property Name="VenueAddress1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="VenueAddress2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StateProvince" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ZipPostal" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="Double" />
+          <Property Name="Longitude" Type="Double" />
+          <Property Name="UpdatedDateTime" Type="DateTime" Precision="6" Nullable="false" />
+          <Property Name="OracleCompanyId" Type="Int32" />
+          <Property Name="OracleICJEProjectId" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CumulusProjectId" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CumulusProjectName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="EnrolledEvents" Relationship="Self.FK_EnrolledEventRomeEvents" FromRole="RomeEvents" ToRole="EnrolledEvents" />
+        </EntityType>
+        <EntityType Name="WinterBreak">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Year" Type="Int16" Nullable="false" />
+          <Property Name="Date" Type="DateTime" Precision="6" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AuditTrail_Employees">
+          <End Role="Employees" Type="Self.Employee" Multiplicity="1" />
+          <End Role="AuditTrail" Type="Self.AuditTrail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AuditTrail">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestEmployee">
+          <End Role="Employees" Type="Self.Employee" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventEventPriceLevel">
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvent" Multiplicity="1" />
+          <End Role="EventPriceLevels" Type="Self.EventPriceLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnrolledEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventPriceLevels">
+              <PropertyRef Name="EnrolledEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventInternationalEvents">
+          <End Role="InternationalEvents" Type="Self.InternationalEvent" Multiplicity="0..1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InternationalEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="InternationalEventsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventRomeEvents">
+          <End Role="RomeEvents" Type="Self.RomeEvent" Multiplicity="0..1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RomeEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="RomeEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EnrolledEventStatus">
+          <End Role="EventStatus" Type="Self.EventStatu" Multiplicity="1" />
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EnrolledEvents">
+              <PropertyRef Name="EventStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestEnrolledEvent">
+          <End Role="EnrolledEvents" Type="Self.EnrolledEvent" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EnrolledEvents">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="EnrolledEventId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventPriceLevelPriceLevel">
+          <End Role="PriceLevels" Type="Self.PriceLevel" Multiplicity="1" />
+          <End Role="EventPriceLevels" Type="Self.EventPriceLevel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PriceLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EventPriceLevels">
+              <PropertyRef Name="PriceLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestPaymentMethod">
+          <End Role="PaymentMethods" Type="Self.PaymentMethod" Multiplicity="0..1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentMethods">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="PaymentMethodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestPriceLevel">
+          <End Role="PriceLevels" Type="Self.PriceLevel" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PriceLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="PriceLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FreeTicketRequestRequestStatus">
+          <End Role="RequestStatus" Type="Self.RequestStatu" Multiplicity="1" />
+          <End Role="FreeTicketRequests" Type="Self.FreeTicketRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="FreeTicketRequests">
+              <PropertyRef Name="RequestStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LiveNationEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AuditTrails" EntityType="Self.AuditTrail" />
+          <EntitySet Name="Employees" EntityType="Self.Employee" />
+          <EntitySet Name="EnrolledEvents" EntityType="Self.EnrolledEvent" />
+          <EntitySet Name="EventPriceLevels" EntityType="Self.EventPriceLevel" />
+          <EntitySet Name="EventStatus" EntityType="Self.EventStatu" />
+          <EntitySet Name="FreeTicketRequests" EntityType="Self.FreeTicketRequest" />
+          <EntitySet Name="InternationalEvents" EntityType="Self.InternationalEvent" />
+          <EntitySet Name="Languages" EntityType="Self.Language" />
+          <EntitySet Name="Logs" EntityType="Self.Log" />
+          <EntitySet Name="PaymentMethods" EntityType="Self.PaymentMethod" />
+          <EntitySet Name="PriceLevelDefaults" EntityType="Self.PriceLevelDefault" />
+          <EntitySet Name="PriceLevels" EntityType="Self.PriceLevel" />
+          <EntitySet Name="RequestStatus" EntityType="Self.RequestStatu" />
+          <EntitySet Name="RomeEvents" EntityType="Self.RomeEvent" />
+          <EntitySet Name="WinterBreaks" EntityType="Self.WinterBreak" />
+          <AssociationSet Name="FK_AuditTrail_Employees" Association="Self.FK_AuditTrail_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="AuditTrail" EntitySet="AuditTrails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestEmployee" Association="Self.FK_FreeTicketRequestEmployee">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventEventPriceLevel" Association="Self.FK_EnrolledEventEventPriceLevel">
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+            <End Role="EventPriceLevels" EntitySet="EventPriceLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventInternationalEvents" Association="Self.FK_EnrolledEventInternationalEvents">
+            <End Role="InternationalEvents" EntitySet="InternationalEvents" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventRomeEvents" Association="Self.FK_EnrolledEventRomeEvents">
+            <End Role="RomeEvents" EntitySet="RomeEvents" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EnrolledEventStatus" Association="Self.FK_EnrolledEventStatus">
+            <End Role="EventStatus" EntitySet="EventStatus" />
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestEnrolledEvent" Association="Self.FK_FreeTicketRequestEnrolledEvent">
+            <End Role="EnrolledEvents" EntitySet="EnrolledEvents" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventPriceLevelPriceLevel" Association="Self.FK_EventPriceLevelPriceLevel">
+            <End Role="PriceLevels" EntitySet="PriceLevels" />
+            <End Role="EventPriceLevels" EntitySet="EventPriceLevels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestPaymentMethod" Association="Self.FK_FreeTicketRequestPaymentMethod">
+            <End Role="PaymentMethods" EntitySet="PaymentMethods" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestPriceLevel" Association="Self.FK_FreeTicketRequestPriceLevel">
+            <End Role="PriceLevels" EntitySet="PriceLevels" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FreeTicketRequestRequestStatus" Association="Self.FK_FreeTicketRequestRequestStatus">
+            <End Role="RequestStatus" EntitySet="RequestStatus" />
+            <End Role="FreeTicketRequests" EntitySet="FreeTicketRequests" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LiveNationModelStoreContainer" CdmEntityContainer="LiveNationEntities">
+          <EntitySetMapping Name="AuditTrails">
+            <EntityTypeMapping TypeName="LiveNationModel.AuditTrail">
+              <MappingFragment StoreEntitySet="AuditTrail">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="Details" ColumnName="Details" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="LiveNationModel.Employee">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="LanguageId" ColumnName="LanguageId" />
+                <ScalarProperty Name="LastModifiedUserId" ColumnName="LastModifiedUserId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="WorkdayEmployeeId" ColumnName="WorkdayEmployeeId" />
+                <ScalarProperty Name="HomeCompanyCode" ColumnName="HomeCompanyCode" />
+                <ScalarProperty Name="PreventPhoneUpdate" ColumnName="PreventPhoneUpdate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EnrolledEvents">
+            <EntityTypeMapping TypeName="LiveNationModel.EnrolledEvent">
+              <MappingFragment StoreEntitySet="EnrolledEvents">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventStatusId" ColumnName="EventStatusId" />
+                <ScalarProperty Name="InternationalEventsId" ColumnName="InternationalEventsId" />
+                <ScalarProperty Name="RomeEventId" ColumnName="RomeEventId" />
+                <ScalarProperty Name="OfferId" ColumnName="OfferId" />
+                <ScalarProperty Name="TapEventId" ColumnName="TapEventId" />
+                <ScalarProperty Name="TotalAvailableTickets" ColumnName="TotalAvailableTickets" />
+                <ScalarProperty Name="Unenrolled" ColumnName="Unenrolled" />
+                <ScalarProperty Name="TicketLimit" ColumnName="TicketLimit" />
+                <ScalarProperty Name="TertiaryTicketType" ColumnName="TertiaryTicketType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventPriceLevels">
+            <EntityTypeMapping TypeName="LiveNationModel.EventPriceLevel">
+              <MappingFragment StoreEntitySet="EventPriceLevels">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Reserved" ColumnName="Reserved" />
+                <ScalarProperty Name="Maximum" ColumnName="Maximum" />
+                <ScalarProperty Name="EnrolledEventId" ColumnName="EnrolledEventId" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="PriceLevelId" ColumnName="PriceLevelId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventStatus">
+            <EntityTypeMapping TypeName="LiveNationModel.EventStatu">
+              <MappingFragment StoreEntitySet="EventStatus">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FreeTicketRequests">
+            <EntityTypeMapping TypeName="LiveNationModel.FreeTicketRequest">
+              <MappingFragment StoreEntitySet="FreeTicketRequests">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EnrolledEventId" ColumnName="EnrolledEventId" />
+                <ScalarProperty Name="DateRequested" ColumnName="DateRequested" />
+                <ScalarProperty Name="NumberOfTickets" ColumnName="NumberOfTickets" />
+                <ScalarProperty Name="PriceLevelId" ColumnName="PriceLevelId" />
+                <ScalarProperty Name="PaymentMethodId" ColumnName="PaymentMethodId" />
+                <ScalarProperty Name="RequestStatusId" ColumnName="RequestStatusId" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InternationalEvents">
+            <EntityTypeMapping TypeName="LiveNationModel.InternationalEvent">
+              <MappingFragment StoreEntitySet="InternationalEvents">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Venue" ColumnName="Venue" />
+                <ScalarProperty Name="ImageURL" ColumnName="ImageURL" />
+                <ScalarProperty Name="StartDateTimeUTC" ColumnName="StartDateTimeUTC" />
+                <ScalarProperty Name="EndDateTimeUTC" ColumnName="EndDateTimeUTC" />
+                <ScalarProperty Name="SalesStartDateTimeUTC" ColumnName="SalesStartDateTimeUTC" />
+                <ScalarProperty Name="SalesEndDateTimeUTC" ColumnName="SalesEndDateTimeUTC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Languages">
+            <EntityTypeMapping TypeName="LiveNationModel.Language">
+              <MappingFragment StoreEntitySet="Languages">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Iso" ColumnName="Iso" />
+                <ScalarProperty Name="Culturecode" ColumnName="Culturecode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Logs">
+            <EntityTypeMapping TypeName="LiveNationModel.Log">
+              <MappingFragment StoreEntitySet="Logs">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="MessageTemplate" ColumnName="MessageTemplate" />
+                <ScalarProperty Name="Level" ColumnName="Level" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="Exception" ColumnName="Exception" />
+                <ScalarProperty Name="Properties" ColumnName="Properties" />
+                <ScalarProperty Name="LogEvent" ColumnName="LogEvent" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentMethods">
+            <EntityTypeMapping TypeName="LiveNationModel.PaymentMethod">
+              <MappingFragment StoreEntitySet="PaymentMethods">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PriceLevelDefaults">
+            <EntityTypeMapping TypeName="LiveNationModel.PriceLevelDefault">
+              <MappingFragment StoreEntitySet="PriceLevelDefaults">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventType" ColumnName="EventType" />
+                <ScalarProperty Name="TotalTickets" ColumnName="TotalTickets" />
+                <ScalarProperty Name="P1Tickets" ColumnName="P1Tickets" />
+                <ScalarProperty Name="P2Tickets" ColumnName="P2Tickets" />
+                <ScalarProperty Name="P3Tickets" ColumnName="P3Tickets" />
+                <ScalarProperty Name="DefaultTicketLimit" ColumnName="DefaultTicketLimit" />
+                <ScalarProperty Name="DefaultTertiaryType" ColumnName="DefaultTertiaryType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PriceLevels">
+            <EntityTypeMapping TypeName="LiveNationModel.PriceLevel">
+              <MappingFragment StoreEntitySet="PriceLevels">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestStatus">
+            <EntityTypeMapping TypeName="LiveNationModel.RequestStatu">
+              <MappingFragment StoreEntitySet="RequestStatus">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RomeEvents">
+            <EntityTypeMapping TypeName="LiveNationModel.RomeEvent">
+              <MappingFragment StoreEntitySet="RomeEvents">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EventDateTimeId" ColumnName="EventDateTimeId" />
+                <ScalarProperty Name="DealId" ColumnName="DealId" />
+                <ScalarProperty Name="EventDateTime" ColumnName="EventDateTime" />
+                <ScalarProperty Name="EventName" ColumnName="EventName" />
+                <ScalarProperty Name="EventImageUrl" ColumnName="EventImageUrl" />
+                <ScalarProperty Name="VenueName" ColumnName="VenueName" />
+                <ScalarProperty Name="VenueType" ColumnName="VenueType" />
+                <ScalarProperty Name="VenueOwnership" ColumnName="VenueOwnership" />
+                <ScalarProperty Name="Market" ColumnName="Market" />
+                <ScalarProperty Name="AnnounceDateTime" ColumnName="AnnounceDateTime" />
+                <ScalarProperty Name="TicketsOnSaleDateTime" ColumnName="TicketsOnSaleDateTime" />
+                <ScalarProperty Name="TapEventId" ColumnName="TapEventId" />
+                <ScalarProperty Name="EventCode" ColumnName="EventCode" />
+                <ScalarProperty Name="TMVenueId" ColumnName="TMVenueId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RomeVenueId" ColumnName="RomeVenueId" />
+                <ScalarProperty Name="VenueAddress1" ColumnName="VenueAddress1" />
+                <ScalarProperty Name="VenueAddress2" ColumnName="VenueAddress2" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="StateProvince" ColumnName="StateProvince" />
+                <ScalarProperty Name="ZipPostal" ColumnName="ZipPostal" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="UpdatedDateTime" ColumnName="UpdatedDateTime" />
+                <ScalarProperty Name="OracleCompanyId" ColumnName="OracleCompanyId" />
+                <ScalarProperty Name="OracleICJEProjectId" ColumnName="OracleICJEProjectId" />
+                <ScalarProperty Name="CumulusProjectId" ColumnName="CumulusProjectId" />
+                <ScalarProperty Name="CumulusProjectName" ColumnName="CumulusProjectName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WinterBreaks">
+            <EntityTypeMapping TypeName="LiveNationModel.WinterBreak">
+              <MappingFragment StoreEntitySet="WinterBreaks">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
